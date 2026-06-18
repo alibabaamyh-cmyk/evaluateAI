@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>外銷數位化成熟度評測 | Accio Work</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Cambria&display=swap');
+
+  :root {
+    --navy: #0D1F3C;
+    --navy-m: #1A3258;
+    --navy-l: #253F6B;
+    --teal: #00B4A6;
+    --teal-l: #00D4C4;
+    --gold: #F5A623;
+    --white: #FFFFFF;
+    --offwht: #F4F8FB;
+    --txt: #1A2B40;
+    --sub: #5A7490;
+    --light: #C8DCE8;
+    --l1: #94A3B8;
+    --l2: #60A5FA;
+    --l3: #00B4A6;
+    --l4: #F5A623;
+    --l5: #F97316;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--offwht);
+    color: var(--txt);
+    min-height: 100vh;
+  }
+
+  .app {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  /* ===== Header ===== */
+  .header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .eyebrow {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .header p {
+    color: var(--sub);
+    font-size: 15px;
+  }
+
+  /* ===== Progress bar ===== */
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 28px 0 36px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 8px;
+    background: #E2E8F0;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--teal-l));
+    border-radius: 99px;
+    transition: width 0.45s ease;
+  }
+  .progress-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    white-space: nowrap;
+    min-width: 64px;
+  }
+
+  /* ===== Domain pills ===== */
+  .domain-nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .domain-pill {
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 99px;
+    background: var(--white);
+    color: var(--sub);
+    border: 1.5px solid #E2E8F0;
+    transition: all 0.25s ease;
+  }
+  .domain-pill.active {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+  }
+  .domain-pill.done {
+    background: #E6FAF8;
+    color: #0A7A70;
+    border-color: #99E6DF;
+  }
+
+  /* ===== Question Card ===== */
+  .card {
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 4px 24px rgba(13,31,60,0.08);
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .card-head {
+    background: var(--navy);
+    padding: 22px 28px;
+    position: relative;
+  }
+  .card-head .tag {
+    display: inline-block;
+    background: var(--teal);
+    color: var(--white);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+  }
+  .card-head h2 {
+    color: var(--white);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .card-head .qnum {
+    position: absolute;
+    top: 20px; right: 26px;
+    color: rgba(255,255,255,0.35);
+    font-size: 13px;
+    font-weight: 700;
+    font-family: Cambria, serif;
+  }
+
+  .options {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1.5px solid #E2E8F0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: var(--white);
+    text-align: left;
+  }
+  .option:hover {
+    border-color: var(--teal);
+    background: #F0FDFA;
+  }
+  .option.selected {
+    border-color: var(--teal);
+    background: #E6FAF8;
+    box-shadow: 0 2px 12px rgba(0,180,166,0.18);
+  }
+  .option .lv-badge {
+    flex-shrink: 0;
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900;
+    font-size: 14px;
+    color: var(--white);
+  }
+  .lv-badge.lv1 { background: var(--l1); }
+  .lv-badge.lv2 { background: var(--l2); }
+  .lv-badge.lv3 { background: var(--l3); }
+  .lv-badge.lv4 { background: var(--l4); }
+  .lv-badge.lv5 { background: var(--l5); }
+
+  .option .opt-text {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--txt);
+    padding-top: 4px;
+  }
+
+  /* ===== Nav buttons ===== */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .btn {
+    padding: 13px 28px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14.5px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+  }
+  .btn-ghost {
+    background: var(--white);
+    color: var(--sub);
+    border: 1.5px solid #E2E8F0;
+  }
+  .btn-ghost:hover { border-color: var(--sub); }
+  .btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-primary {
+    background: var(--teal);
+    color: var(--white);
+    box-shadow: 0 4px 14px rgba(0,180,166,0.3);
+  }
+  .btn-primary:hover { background: #00A096; }
+  .btn-primary:disabled {
+    background: #CBD5E1;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  /* ===== Results screen ===== */
+  .results { display: none; }
+  .results.show { display: block; }
+  .quiz-screen.hide { display: none; }
+
+  .result-hero {
+    background: var(--navy);
+    border-radius: 20px;
+    padding: 40px 32px;
+    text-align: center;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(0,180,166,0.12);
+  }
+  .result-hero .score-label {
+    color: var(--teal-l);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .result-hero .level-badge {
+    display: inline-block;
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+    position: relative;
+  }
+  .result-hero .level-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    margin-top: 10px;
+    position: relative;
+  }
+  .result-hero .level-desc {
+    color: var(--light);
+    font-size: 14px;
+    margin-top: 8px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+  }
+
+  .breakdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .domain-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(13,31,60,0.06);
+  }
+  .domain-card .d-icon { font-size: 26px; margin-bottom: 6px; }
+  .domain-card .d-name { font-size: 12.5px; font-weight: 700; color: var(--sub); margin-bottom: 8px; }
+  .domain-card .d-score { font-size: 26px; font-weight: 900; color: var(--navy); }
+  .domain-card .d-bar-track {
+    height: 6px; background: #E2E8F0; border-radius: 99px; margin-top: 8px; overflow: hidden;
+  }
+  .domain-card .d-bar-fill { height: 100%; border-radius: 99px; }
+
+  .insight-box {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 24px 26px;
+    margin-bottom: 18px;
+    border-left: none;
+    box-shadow: 0 2px 12px rgba(13,31,60,0.06);
+  }
+  .insight-box h3 {
+    font-size: 16px;
+    color: var(--navy);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .insight-box p {
+    font-size: 13.5px;
+    color: var(--sub);
+    line-height: 1.7;
+  }
+  .insight-box.cta {
+    background: var(--teal);
+  }
+  .insight-box.cta h3, .insight-box.cta p { color: var(--white); }
+  .insight-box.cta p { color: rgba(255,255,255,0.9); }
+
+  .restart-row {
+    text-align: center;
+    margin-top: 28px;
+  }
+  .restart-row button {
+    background: none;
+    border: none;
+    color: var(--sub);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 720px) {
+    .breakdown { grid-template-columns: repeat(2, 1fr); }
+    .header h1 { font-size: 24px; }
+    .card-head h2 { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <div class="header">
+    <div class="eyebrow">Accio Work · 外銷數位化成熟度評測</div>
+    <h1>你的企業正卡在哪一層？</h1>
+    <p>8 道情境題，現場找出您在外銷全鏈路的數位化成熟度</p>
+  </div>
+
+  <!-- ============ QUIZ SCREEN ============ -->
+  <div class="quiz-screen" id="quizScreen">
+
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:12.5%"></div></div>
+      <div class="progress-label" id="progressLabel">第 1 / 8 題</div>
+    </div>
+
+    <div class="domain-nav" id="domainNav"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="qnum" id="qnum">Q1</div>
+        <div class="tag" id="qtag">市場分析</div>
+        <h2 id="qtext"></h2>
+      </div>
+      <div class="options" id="optionsWrap"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-ghost" id="prevBtn">← 上一題</button>
+      <button class="btn btn-primary" id="nextBtn" disabled>下一題 →</button>
+    </div>
+  </div>
+
+  <!-- ============ RESULTS SCREEN ============ -->
+  <div class="results" id="resultsScreen">
+    <div class="result-hero">
+      <div class="score-label">綜合數位化成熟度</div>
+      <div class="level-badge" id="resultLevel">Level 2</div>
+      <div class="level-name" id="resultLevelName">系統化 Systemize</div>
+      <div class="level-desc" id="resultLevelDesc"></div>
+    </div>
+
+    <div class="breakdown" id="breakdown"></div>
+
+    <div class="insight-box">
+      <h3>📊 解讀</h3>
+      <p id="insightText"></p>
+    </div>
+
+    <div class="insight-box cta">
+      <h3>✦ 下一步</h3>
+      <p id="ctaText"></p>
+    </div>
+
+    <div class="restart-row">
+      <button onclick="restart()">重新測一次 ↻</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const LEVELS = {
+  1: { name: "數位化 Digitize", color: "#94A3B8" },
+  2: { name: "系統化 Systemize", color: "#60A5FA" },
+  3: { name: "整合化 Integrate", color: "#00B4A6" },
+  4: { name: "智能化 Intelligize", color: "#F5A623" },
+  5: { name: "自治化 Autonomize", color: "#F97316" },
+};
+
+const QUESTIONS = [
+  {
+    domain: "市場分析", icon: "📊",
+    q: "您的公司平時怎麼掌握市場與競品動態？",
+    options: [
+      "沒有固定蒐集，通常是客戶反饋或訂單變化才察覺到市場在變",
+      "業務或老闆自己上網查資料，記在筆記本或腦中，沒有系統化",
+      "有固定人員整理市場資訊到 Excel／共享文件，但更新頻率不固定",
+      "有儀表板能看趨勢數據，但仍需要自己花時間解讀、判斷意義",
+      "每天自動收到市場訊號彙整報告，且已標示出對經營的影響與建議行動",
+    ]
+  },
+  {
+    domain: "市場分析", icon: "📊",
+    q: "匯率、物流成本波動時，您多快會知道並反應？",
+    options: [
+      "通常等到結帳或報關才發現成本已經變了，常常是事後才知道",
+      "用 Excel 手動更新匯率資料，定期人工檢查，可能有時間落差",
+      "系統會自動抓取匯率資料，但跟報價系統沒有串接",
+      "報價系統會即時反映匯率變化，業務報價時看到的就是當下的數字",
+      "系統主動預警匯率／物流異常，並直接建議報價應該調整的區間",
+    ]
+  },
+  {
+    domain: "行銷業務", icon: "💼",
+    q: "平台詢盤進來之後，您的團隊怎麼處理？",
+    options: [
+      "詢盤分散在各平台、信箱、Line，業務各自查看，沒有統一窗口",
+      "用 Excel 手動記錄詢盤資料，由主管人工分配給業務",
+      "有 CRM 系統統一管理詢盤，但篩選、回覆的過程仍是純手動",
+      "系統會自動標示詢盤的優先級，業務依照標示排序處理",
+      "AI 自動整理當日詢盤並生成回覆草稿，業務只需確認後送出",
+    ]
+  },
+  {
+    domain: "行銷業務", icon: "💼",
+    q: "對於還沒成交的潛力買家，您怎麼確保不漏追？",
+    options: [
+      "跟進靠業務自己記憶，常常會忘記或漏掉沒追蹤",
+      "用 Excel 或筆記本記錄待跟進清單，定期人工檢視",
+      "CRM 系統有提醒功能，但要追誰、優先順序仍靠人工判斷",
+      "系統會依買家行為自動評分，標示出高潛力買家供業務參考",
+      "每天自動產出待跟進清單，並附上建議的跟進話術與時機",
+    ]
+  },
+  {
+    domain: "平台運營", icon: "🚀",
+    q: "您多常查看商品流量與廣告數據？怎麼判斷該調整什麼？",
+    options: [
+      "很少主動查看，通常是業績出問題了才回頭去查原因",
+      "偶爾登入後台看一下數據，沒有固定的檢查頻率",
+      "固定會看後台報表（如每週），但主要是看數字、沒有深入分析",
+      "有儀表板呈現趨勢變化，能看出異常，但原因仍需要自己判斷",
+      "AI 每天自動健診商品狀況，主動標示出問題商品與具體優化建議",
+    ]
+  },
+  {
+    domain: "平台運營", icon: "🚀",
+    q: "廣告預算的分配與調整，是依據什麼做決定？",
+    options: [
+      "廣告設定好之後很少再調整，預算分配主要憑印象決定",
+      "偶爾看一下廣告報表，依直覺微調出價或預算",
+      "定期（如每月）檢視 ROI 數據，再決定是否調整",
+      "有完整效益分析報表，能依數據規律調整關鍵詞與出價策略",
+      "AI 每天依即時 ROI 數據，自動建議預算該如何重新分配",
+    ]
+  },
+  {
+    domain: "財務管理", icon: "💰",
+    q: "您的報價是怎麼算出來的？",
+    options: [
+      "主要靠經驗估算，沒有精確拆解成本結構",
+      "用 Excel 公式計算，但匯率、物流等變動因子需要人工更新",
+      "有報價系統可用，但核算邏輯是固定的，不容易反映市場即時變化",
+      "系統會依當前的成本因子（匯率/物流/原料）動態算出建議報價",
+      "AI 主動審核每筆報價的合理性，並建議匯率波動緩衝機制",
+    ]
+  },
+  {
+    domain: "財務管理", icon: "💰",
+    q: "您怎麼掌握公司目前的財務健康狀況與現金流？",
+    options: [
+      "通常要等到月底結算，才真正知道這個月的實際狀況",
+      "用 Excel 手動更新財務數據，需要人工定期檢查才會發現問題",
+      "有財務系統可以查報表，但風險預警主要靠人工警覺去發現",
+      "系統有自動警示功能，例如帳款逾期會主動跳出提醒",
+      "AI 整合市場、業務、運營的數據，主動預警現金流與利潤率風險",
+    ]
+  },
+];
+
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+
+function renderDomainNav() {
+  const domains = [...new Set(QUESTIONS.map(q => q.domain))];
+  const nav = document.getElementById('domainNav');
+  nav.innerHTML = domains.map(d => {
+    const qIndexes = QUESTIONS.map((q, i) => q.domain === d ? i : -1).filter(i => i >= 0);
+    const allDone = qIndexes.every(i => answers[i] !== null);
+    const isActive = QUESTIONS[current].domain === d;
+    let cls = 'domain-pill';
+    if (isActive) cls += ' active';
+    else if (allDone) cls += ' done';
+    return `<div class="${cls}">${d}</div>`;
+  }).join('');
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[current];
+  document.getElementById('qnum').textContent = `Q${current + 1}`;
+  document.getElementById('qtag').textContent = `${q.icon} ${q.domain}`;
+  document.getElementById('qtext').textContent = q.q;
+
+  const wrap = document.getElementById('optionsWrap');
+  wrap.innerHTML = q.options.map((opt, i) => {
+    const lv = i + 1;
+    const selected = answers[current] === lv ? 'selected' : '';
+    return `
+      <div class="option ${selected}" onclick="selectOption(${lv})">
+        <div class="lv-badge lv${lv}">${lv}</div>
+        <div class="opt-text">${opt}</div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('progressFill').style.width = `${((current + 1) / QUESTIONS.length) * 100}%`;
+  document.getElementById('progressLabel').textContent = `第 ${current + 1} / ${QUESTIONS.length} 題`;
+
+  document.getElementById('prevBtn').disabled = current === 0;
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.disabled = answers[current] === null;
+  nextBtn.textContent = current === QUESTIONS.length - 1 ? '查看結果 ✓' : '下一題 →';
+
+  renderDomainNav();
+}
+
+function selectOption(lv) {
+  answers[current] = lv;
+  renderQuestion();
+}
+
+document.getElementById('nextBtn').addEventListener('click', () => {
+  if (answers[current] === null) return;
+  if (current === QUESTIONS.length - 1) {
+    showResults();
+  } else {
+    current++;
+    renderQuestion();
+  }
+});
+
+document.getElementById('prevBtn').addEventListener('click', () => {
+  if (current > 0) {
+    current--;
+    renderQuestion();
+  }
+});
+
+function showResults() {
+  document.getElementById('quizScreen').classList.add('hide');
+  document.getElementById('resultsScreen').classList.add('show');
+
+  const avg = answers.reduce((a, b) => a + b, 0) / answers.length;
+  const roundedLevel = Math.round(avg);
+  const lv = LEVELS[roundedLevel];
+
+  document.getElementById('resultLevel').textContent = `Level ${roundedLevel}`;
+  document.getElementById('resultLevel').style.color = lv.color;
+  document.getElementById('resultLevelName').textContent = lv.name;
+
+  const descs = {
+    1: "企業多數流程仍依賴人工記憶與紙本/口頭傳遞，資訊容易遺漏，難以規模化。",
+    2: "已導入基本工具（Excel/Email），但跨人員、跨環節的資訊整合仍仰賴人工，效率天花板明顯。",
+    3: "系統間已有資料串接，但分析與決策仍需大量人工介入，距離「自動建議」還有一段距離。",
+    4: "已具備數據儀表板能力，能看見趨勢與異常，但「該怎麼做」仍仰賴經驗判斷。",
+    5: "系統能主動偵測問題、產出可執行建議，企業已從「人找數據」進化到「數據找人」。",
+  };
+  document.getElementById('resultLevelDesc').textContent = descs[roundedLevel];
+
+  // Breakdown by domain
+  const domains = [...new Set(QUESTIONS.map(q => q.domain))];
+  const icons = { "市場分析": "📊", "行銷業務": "💼", "平台運營": "🚀", "財務管理": "💰" };
+  const breakdown = document.getElementById('breakdown');
+  breakdown.innerHTML = domains.map(d => {
+    const idxs = QUESTIONS.map((q, i) => q.domain === d ? i : -1).filter(i => i >= 0);
+    const scores = idxs.map(i => answers[i]);
+    const domainAvg = (scores.reduce((a,b) => a+b, 0) / scores.length);
+    const pct = (domainAvg / 5) * 100;
+    const color = LEVELS[Math.round(domainAvg)].color;
+    return `
+      <div class="domain-card">
+        <div class="d-icon">${icons[d]}</div>
+        <div class="d-name">${d}</div>
+        <div class="d-score" style="color:${color}">${domainAvg.toFixed(1)}</div>
+        <div class="d-bar-track"><div class="d-bar-fill" style="width:${pct}%; background:${color}"></div></div>
+      </div>
+    `;
+  }).join('');
+
+  // Find weakest domain for insight
+  const domainAvgs = domains.map(d => {
+    const idxs = QUESTIONS.map((q, i) => q.domain === d ? i : -1).filter(i => i >= 0);
+    const scores = idxs.map(i => answers[i]);
+    return { domain: d, avg: scores.reduce((a,b)=>a+b,0)/scores.length };
+  });
+  const weakest = domainAvgs.reduce((a,b) => a.avg < b.avg ? a : b);
+  const strongest = domainAvgs.reduce((a,b) => a.avg > b.avg ? a : b);
+
+  document.getElementById('insightText').textContent =
+    `您的「${strongest.domain}」相對成熟（平均 Level ${strongest.avg.toFixed(1)}），但「${weakest.domain}」是目前的瓶頸（平均 Level ${weakest.avg.toFixed(1)}）。多數企業並非全鏈路落後，而是某個環節拖累了整體效率——這正是 Accio Work 建議優先導入 Agent 的切入點。`;
+
+  const ctaMap = {
+    1: "建議從「系統化」開始：先把詢盤、報價、市場資訊整合進一個共同平台，再談自動化。",
+    2: "您已具備數位工具基礎，現在最大的機會是「整合」——讓市場、業務、運營、財務的資料互相串接、互為輸入。",
+    3: "資料已經打通，下一步是讓 AI 開始做「判斷」與「建議」，而不只是被動呈現報表。",
+    4: "您已經很接近自治化！導入 Agent 團隊能把「看數據」進化成「自動拿到行動建議」，釋放決策時間。",
+    5: "您的數位化程度已相當領先。Accio Work 可協助您進一步優化多 Agent 協同的決策精準度。",
+  };
+  document.getElementById('ctaText').textContent = ctaMap[roundedLevel];
+}
+
+function restart() {
+  current = 0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  document.getElementById('quizScreen').classList.remove('hide');
+  document.getElementById('resultsScreen').classList.remove('show');
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+
+</body>
+</html>
